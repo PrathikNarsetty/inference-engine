@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: unknown\nstepping\t: unknown\ncpu MHz\t\t: 3083.900\ncache size\t: 8192 KB\nphysical id\t: 0\nsiblings\t: 20\ncore id\t\t: 0\ncpu cores\t: 20\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clwb sha_ni xsaveopt xsavec xgetbv1 xsaves umip vaes vpclmulqdq rdpid fsrm\nbogomips\t: 3083.90\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 46 bits physical, 48 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 1\nmodel name\t: unknown\nstepping\t: unknown\ncpu MHz\t\t: 3083.900\ncache size\t: 8192 KB\nphysical id\t: 0\nsiblings\t: 20\ncore id\t\t: 1\ncpu cores\t: 20\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3d",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "torch_build": "PyTorch built with:\n  - GCC 9.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX2\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=2236df1770800ffea5697b11b0bb0d910b2e59e1, CUDA_VERSION=12.4, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.6.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+    "cuda": "12.4",
+    "compiler": {
+      "code": 0,
+      "stdout": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    "nvcc": {
+      "code": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:18:24_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0\n",
+      "stderr": ""
+    }
+  },
+  "sweep": [
+    {
+      "threads": 4,
+      "rep": 1,
+      "total_ms": 3082.9090340000002,
+      "prefill_ms": 1808.9532119999988,
+      "first_head_ms": 22.268419999999622,
+      "ttft_ms": 1831.2216319999984,
+      "decode_ms": 1251.6874020000018,
+      "decode_ms_token": 178.81248600000026
+    },
+    {
+      "threads": 2,
+      "rep": 1,
+      "total_ms": 4128.447001000001,
+      "prefill_ms": 2913.789874999999,
+      "first_head_ms": 20.494043000002904,
+      "ttft_ms": 2934.283918000002,
+      "decode_ms": 1194.1630829999995,
+      "decode_ms_token": 170.59472614285707
+    },
+    {
+      "threads": 1,
+      "rep": 1,
+      "total_ms": 5935.9357629999995,
+      "prefill_ms": 4750.382587999998,
+      "first_head_ms": 20.606069000002947,
+      "ttft_ms": 4770.988657,
+      "decode_ms": 1164.9471059999996,
+      "decode_ms_token": 166.4210151428571
+    },
+    {
+      "threads": 2,
+      "rep": 2,
+      "total_ms": 4191.647623000002,
+      "prefill_ms": 2924.6212850000006,
+      "first_head_ms": 22.885711000000697,
+      "ttft_ms": 2947.5069960000014,
+      "decode_ms": 1244.1406270000002,
+      "decode_ms_token": 177.73437528571432
+    },
+    {
+      "threads": 4,
+      "rep": 2,
+      "total_ms": 2937.7549430000017,
+      "prefill_ms": 1724.1158140000011,
+      "first_head_ms": 22.191499000001613,
+      "ttft_ms": 1746.3073130000025,
+      "decode_ms": 1191.447629999999,
+      "decode_ms_token": 170.20680428571413
+    },
+    {
+      "threads": 1,
+      "rep": 2,
+      "total_ms": 6001.601467999997,
+      "prefill_ms": 4750.251514999995,
+      "first_head_ms": 21.75921700000316,
+      "ttft_ms": 4772.010731999998,
+      "decode_ms": 1229.5907359999987,
+      "decode_ms_token": 175.65581942857125
+    },
+    {
+      "threads": 2,
+      "rep": 3,
+      "total_ms": 4112.065858000001,
+      "prefill_ms": 2913.604076999995,
+      "first_head_ms": 20.79691800000205,
+      "ttft_ms": 2934.4009949999972,
+      "decode_ms": 1177.664863000004,
+      "decode_ms_token": 168.23783757142914
+    },
+    {
+      "threads": 4,
+      "rep": 3,
+      "total_ms": 3027.058906999997,
+      "prefill_ms": 1803.2031740000036,
+      "first_head_ms": 21.592886999997063,
+      "ttft_ms": 1824.7960610000007,
+      "decode_ms": 1202.2628459999964,
+      "decode_ms_token": 171.75183514285663
+    },
+    {
+      "threads": 1,
+      "rep": 3,
+      "total_ms": 5800.229614999999,
+      "prefill_ms": 4657.113595999995,
+      "first_head_ms": 20.714740999999037,
+      "ttft_ms": 4677.828336999994,
+      "decode_ms": 1122.4012780000053,
+      "decode_ms_token": 160.34303971428648
+    }
+  ],
+  "tsan": {
+    "code": 66,
+    "stdout": "",
+    "stderr": "==================\nWARNING: ThreadSanitizer: data race (pid=16)\n  Write of size 8 at 0x7bbc0003c980 by thread T7:\n    #0 memset ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:799 (libtsan.so+0x614cb)\n    #1 memset ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:797 (libtsan.so+0x614cb)\n    #2 at::native::(anonymous namespace)::cpu_flash_attention<float, float, 32l, 512l, false>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, bool, std::optional<at::Tensor>, std::optional<double>)::{lambda(long, long)#2}::operator()(long, long) const <null> (libtorch_cpu.so+0x6eb61a4)\n\n  Previous write of size 8 at 0x7bbc0003c980 by main thread:\n    #0 posix_memalign ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:839 (libtsan.so+0x31da1)\n    #1 c10::alloc_cpu(unsigned long) <null> (libc10.so+0x7a0d3)\n\n  Location is heap block of size 54272 at 0x7bbc00038000 allocated by main thread:\n    #0 posix_memalign ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:839 (libtsan.so+0x31da1)\n    #1 c10::alloc_cpu(unsigned long) <null> (libc10.so+0x7a0d3)\n\n  Thread T7 (tid=24, running) created by main thread at:\n    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:969 (libtsan.so+0x605b8)\n    #1 <null> <null> (libgomp-a34b3233.so.1+0x169df)\n\nSUMMARY: ThreadSanitizer: data race (/usr/local/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so+0x6eb61a4) in at::native::(anonymous namespace)::cpu_flash_attention<float, float, 32l, 512l, false>(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, bool, std::optional<at::Tensor>, std::optional<double>)::{lambda(long, long)#2}::operator()(long, long) const\n==================\n"
+  }
+}

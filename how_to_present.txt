@@ -1,0 +1,61 @@
+- first, explain overall architecture of how GPT2 inference works
+
+
+LLMs like GPT-2 generate text by repeatedly predicting one next token. If the prompt is “The capital of France is,” the model scores possible continuations such as  Paris,  the, and  a. Suppose you pick  Paris. The next prediction now answers a slightly different question: what comes after “The capital of France is Paris”?
+- deocder only architecture
+
+
+2 phases
+- prefill (processes prompt and scores for first new token)
+- deocder (only needs to do the newest sleevcted toket)
+
+prompt-> tokenize -> IDs -> embedding
+show the vector map and how words can relate
+token_embeddings[464] + position_embeddings[0]
+vectors through transformer layers
+
+12 Blocks
+
+score and select the next token
+
+append the selected token and repeat
+KV cache makes this step easier and repeatable faster.
+tokenizer back into resulting IDs to get the vector embeddings
+
+
+
+transformer blokc
+causal self-atteiotn
+
+\[
+\mathrm{Attention}(Q,K,V)
+=
+\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+\]
+
+okay, so attention is just, for the embedding, let me multiply it by K Q V. I have reusltant vecotrs. multiple by question against every vector and do that operation
+
+M is the causal mask
+an MLP
+
+ayerNorm gives the attention layer a consistent numerical scale. For each token, it expresses each feature relative to that token’s average and spread, then applies a learned scale and offset.
+
+For example, [2, 4, 6] and [20, 40, 60] have the same relative pattern. Normalization brings both to approximately [-1.22, 0, 1.22] before the learned adjustment.
+
+
+MLP -> combine features in that updated vector
+768-> 3072 up-projcetion
+Z matrix (768x 3072) +bias to give usa
+extracts meaning between featuers in a embedding
+then is the GELU. non linearity. how much of this feture passes thorugh
+down projection
+compresses down to a embedding
+
+768 -> 3072 features. GELU projects back t 768.
+
+final 768 number * every embedding.
+code picks highest
+best resemblance
+
+
+optimizaitons

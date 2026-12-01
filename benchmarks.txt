@@ -163,3 +163,37 @@ Limitations:
 
 
 ========================================================================================================
+
+Experiment 5 — Output parallelism in cached C++ inference on Apple M6
+--------------------------------------------------------------------
+Active main.cpp prompt [17250, 45038, 534, 1438], batch 1, greedy decoding,
+20 generated tokens. Official openai-community/gpt2 FP32 weights. Apple
+Clang 21.0.0, -std=c++17 -O2, arm64. Apple M6 with 12 heterogeneous cores.
+Four token-by-token prefill calls plus 19 decode calls, each with a full
+vocabulary projection. Weight loading and initial cache reservation excluded.
+
+Temporary harness retained the cached forward path and double accumulators.
+A serial branch kept the original projection loops. The parallel branch used
+dispatch_apply with N contiguous output ranges per projection, synchronized
+before continuing. N counts requested work partitions. OS scheduling controls
+concurrency and core placement. One validation/warmup run per N, followed by
+five rounds with shuffled configuration order. All logits at all 23 positions
+compared equal to the serial branch in validation. The generated sequence also
+matched the unmodified executable. The latter's hardcoded uncached reference
+uses a different prompt. Its separate five-run median here was 0.552220 s.
+
+N   Median s   Speedup   Block linear s   Vocabulary s   Five generation times (s)
+1   0.529870   1.00x     0.164762         0.356625       0.530831, 0.529427, 0.528836, 0.529870, 0.537817
+2   0.366028   1.45x     0.168599         0.188405       0.365798, 0.367009, 0.365315, 0.366028, 0.372872
+4   0.323167   1.64x     0.202282         0.111922       0.323059, 0.324613, 0.323167, 0.323080, 0.324049
+6   0.264353   2.00x     0.176490         0.078366       0.260920, 0.264547, 0.264353, 0.262694, 0.274538
+8   0.245695   2.16x     0.164897         0.071245       0.245695, 0.261076, 0.245398, 0.243868, 0.246549
+12  0.228938   2.31x     0.162744         0.055863       0.231981, 0.229426, 0.228060, 0.226344, 0.228938
+
+Median of per-run single-worker time shares: 31.1% block linear functions,
+67.3% vocabulary scoring loop, 98.4% combined. Region timers include small
+amounts of serial bookkeeping. Remaining work includes attention, LayerNorm,
+GELU, cache maintenance, token selection and allocation. Some of it also has
+independent outputs. The 12-worker speedup corresponds to an effective Amdahl
+parallel fraction of 62.0%: (1 - T12/T1)/(1 - 1/12). This fit includes all
+scaling losses. No bandwidth or scheduler performance counters were collected.

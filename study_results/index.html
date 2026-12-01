@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>GPT-2 inference study</title>
+<style>body{max-width:1050px;margin:auto;padding:35px 20px 80px;color:#17313e;font:17px/1.5 system-ui}h1{font-size:38px}h2{margin-top:48px}img{max-width:100%}figure{margin:8px 0}table{border-collapse:collapse;font-size:14px;margin:20px 0}td,th{padding:7px 10px;border-bottom:1px solid #d2dedf;text-align:left}th{background:#edf5f2}summary{cursor:pointer;font-weight:650}details{margin:18px 0}p{max-width:900px}</style>
+<h1>GPT-2 Small inference on Modal</h1><p>Three prompt lengths, eight new tokens, three warmed trials per configuration. Start with total time, then inspect time to first token and decode latency to locate the difference.</p>
+<figure><img loading="lazy" alt="Batched prefill" src="plots/time-batched-prefill.png"></figure>
+<figure><img loading="lazy" alt="KV caching" src="plots/time-kv-caching.png"></figure>
+<figure><img loading="lazy" alt="Rolling KV + sliding window" src="plots/time-rolling-kv-sliding-window.png"></figure>
+<figure><img loading="lazy" alt="INT8 MLP weights" src="plots/time-int8-mlp-weights.png"></figure>
+<h2>Where the time changed at N = 256</h2><p>Values come from the median-total trial on each side. Positive phase savings mean the enabled variant took less time. The two savings add up to the total difference.</p>
+<table><thead><tr><th>Experiment</th><th>Backend</th><th>Off (ms)</th><th>On (ms)</th><th>Speedup</th><th>First-token savings (ms)</th><th>Decode savings (ms)</th></tr></thead><tbody><tr><td>Batched prefill</td><td>CPU / 1 thread</td><td>6166.75</td><td>658.80</td><td>9.36</td><td>5543.85</td><td>-35.89</td></tr><tr><td>Batched prefill</td><td>CPU / 4 threads</td><td>2744.95</td><td>204.82</td><td>13.40</td><td>2539.49</td><td>0.65</td></tr><tr><td>Batched prefill</td><td>GPU / A10G</td><td>613.72</td><td>20.90</td><td>29.37</td><td>593.24</td><td>-0.41</td></tr><tr><td>KV caching</td><td>CPU / 1 thread</td><td>3052.31</td><td>658.80</td><td>4.63</td><td>-7.98</td><td>2401.50</td></tr><tr><td>KV caching</td><td>CPU / 4 threads</td><td>856.21</td><td>204.82</td><td>4.18</td><td>-0.23</td><td>651.62</td></tr><tr><td>KV caching</td><td>GPU / A10G</td><td>17.38</td><td>20.90</td><td>0.83</td><td>-0.51</td><td>-3.00</td></tr><tr><td>Rolling KV + sliding window</td><td>CPU / 1 thread</td><td>658.80</td><td>562.45</td><td>1.17</td><td>6.63</td><td>89.72</td></tr><tr><td>Rolling KV + sliding window</td><td>CPU / 4 threads</td><td>204.82</td><td>240.75</td><td>0.85</td><td>-36.87</td><td>0.95</td></tr><tr><td>Rolling KV + sliding window</td><td>GPU / A10G</td><td>20.90</td><td>33.76</td><td>0.62</td><td>-12.65</td><td>-0.22</td></tr><tr><td>INT8 MLP weights</td><td>CPU / 1 thread</td><td>658.80</td><td>1868.28</td><td>0.35</td><td>-1273.07</td><td>63.59</td></tr><tr><td>INT8 MLP weights</td><td>CPU / 4 threads</td><td>204.82</td><td>508.43</td><td>0.40</td><td>-328.36</td><td>24.75</td></tr><tr><td>INT8 MLP weights</td><td>GPU / A10G</td><td>20.90</td><td>32.42</td><td>0.64</td><td>-1.24</td><td>-10.28</td></tr></tbody></table>
+<h2>All four optimizations enabled</h2><p>Matched comparisons above isolate each switch. These additional runs combine batched prefill, a 32-slot rolling cache and packed INT8 MLP weights.</p>
+<table><thead><tr><th>Backend</th><th>Prompt tokens</th><th>Median time (ms)</th><th>KV capacity (MiB)</th><th>Reference perplexity</th></tr></thead><tbody><tr><td>CPU / 1 thread</td><td>16</td><td>351.19</td><td>1.69</td><td>17.65</td></tr><tr><td>CPU / 1 thread</td><td>64</td><td>652.90</td><td>2.25</td><td>837.55</td></tr><tr><td>CPU / 1 thread</td><td>256</td><td>1905.77</td><td>2.25</td><td>6635.47</td></tr><tr><td>CPU / 4 threads</td><td>16</td><td>115.17</td><td>1.69</td><td>17.65</td></tr><tr><td>CPU / 4 threads</td><td>64</td><td>199.48</td><td>2.25</td><td>837.56</td></tr><tr><td>CPU / 4 threads</td><td>256</td><td>514.30</td><td>2.25</td><td>6635.43</td></tr><tr><td>GPU / A10G</td><td>16</td><td>31.40</td><td>0.84</td><td>17.78</td></tr><tr><td>GPU / A10G</td><td>64</td><td>34.09</td><td>1.12</td><td>878.51</td></tr><tr><td>GPU / A10G</td><td>256</td><td>42.01</td><td>1.12</td><td>6594.60</td></tr></tbody></table>
+<h2>Phase, memory and quality measurements</h2>
+<details><summary>Time to first token</summary><figure><img loading="lazy" alt="Time to first token" src="plots/ttft_ms.png"></figure></details>
+<details><summary>Decode time per subsequent token</summary><figure><img loading="lazy" alt="Decode time per subsequent token" src="plots/decode_ms_per_token.png"></figure></details>
+<details><summary>KV cache capacity</summary><figure><img loading="lazy" alt="KV cache capacity" src="plots/cache_mib.png"></figure></details>
+<details><summary>Resident model tensor bytes</summary><figure><img loading="lazy" alt="Resident model tensor bytes" src="plots/weight_mib.png"></figure></details>
+<details><summary>Sampled peak host RSS</summary><figure><img loading="lazy" alt="Sampled peak host RSS" src="plots/host_rss_peak_mib.png"></figure></details>
+<details><summary>Peak allocated GPU tensor memory</summary><figure><img loading="lazy" alt="Peak allocated GPU tensor memory" src="plots/gpu_peak_allocated_mib.png"></figure></details>
+<details><summary>Peak reserved GPU allocator memory</summary><figure><img loading="lazy" alt="Peak reserved GPU allocator memory" src="plots/gpu_peak_reserved_mib.png"></figure></details>
+<details><summary>Sampled host RSS growth during a warmed request</summary><figure><img loading="lazy" alt="Sampled host RSS growth during a warmed request" src="plots/host_rss_growth_mib.png"></figure></details>
+<details><summary>Minor page faults</summary><figure><img loading="lazy" alt="Minor page faults" src="plots/minor_faults.png"></figure></details>
+<details><summary>Held-out continuation perplexity</summary><figure><img loading="lazy" alt="Held-out continuation perplexity" src="plots/perplexity.png"></figure></details>
+<details><summary>Generated response score under dense GPT-2</summary><figure><img loading="lazy" alt="Generated response score under dense GPT-2" src="plots/dense_response_nll.png"></figure></details>
+<details><summary>Generated token agreement with backend baseline</summary><figure><img loading="lazy" alt="Generated token agreement with backend baseline" src="plots/agreement.png"></figure></details>
+<details><summary>Token positions processed by the block projections</summary><figure><img loading="lazy" alt="Token positions processed by the block projections" src="plots/projected_positions.png"></figure></details>
+<details><summary>Logical attention pairs across all heads and layers</summary><figure><img loading="lazy" alt="Logical attention pairs across all heads and layers" src="plots/visible_attention_pairs.png"></figure></details>
+<details><summary>Process CPU time</summary><figure><img loading="lazy" alt="Process CPU time" src="plots/cpu_seconds.png"></figure></details>
+<details><summary>Major page faults</summary><figure><img loading="lazy" alt="Major page faults" src="plots/major_faults.png"></figure></details>
+<h2>What the sparse response looked like</h2><p>Each pair uses the same prompt and backend. The dense FP32 model scores the generated continuation under the full prompt. Lower mean negative log-likelihood means it assigned the response higher probability. This measures model preference, not factual correctness. Held-out perplexity instead scores identical reference tokens under each variant.</p>
+<h3>N = 16</h3>
+<table><thead><tr><th>CPU single-thread variant</th><th>Generated response</th><th>Dense response NLL</th><th>Held-out perplexity</th></tr></thead><tbody><tr><td>baseline</td><td> came to pick up the passengers.
+</td><td>1.674</td><td>18.22</td></tr><tr><td>rolling</td><td> came to pick up the passengers.
+</td><td>1.674</td><td>18.22</td></tr><tr><td>int8_mlp</td><td> came to pick up the passengers.
+</td><td>1.674</td><td>17.65</td></tr></tbody></table>
+<h3>N = 64</h3>
+<table><thead><tr><th>CPU single-thread variant</th><th>Generated response</th><th>Dense response NLL</th><th>Held-out perplexity</th></tr></thead><tbody><tr><td>baseline</td><td> was.
+
+&quot;I&#x27;m sorry</td><td>1.255</td><td>29.30</td></tr><tr><td>rolling</td><td> It It It It It It It It</td><td>3.946</td><td>604.81</td></tr><tr><td>int8_mlp</td><td> was.
+
+&quot;No,&quot; the</td><td>1.180</td><td>29.53</td></tr></tbody></table>
+<h3>N = 256</h3>
+<table><thead><tr><th>CPU single-thread variant</th><th>Generated response</th><th>Dense response NLL</th><th>Held-out perplexity</th></tr></thead><tbody><tr><td>baseline</td><td> and the train passed. The train was</td><td>2.062</td><td>13.76</td></tr><tr><td>rolling</td><td> lantern
+
+
+
+
+
+
+</td><td>7.525</td><td>7071.07</td></tr><tr><td>int8_mlp</td><td> and the train passed. The train was</td><td>2.062</td><td>13.82</td></tr></tbody></table>
+<p><a href="trials.csv">All timed trials and counters</a> · <a href="paired.csv">All matched timing contrasts</a> · <a href="validation.json">Validation results</a> · <a href="../study/README.md">Method and limitations</a></p>

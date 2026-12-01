@@ -1,0 +1,10 @@
+{
+  "scope": "Linux perf_event_open probe on an active Modal x86 CPU worker with a 64-core allocation",
+  "app_id": "ap-DQLtZIRHRzx1GKHhMqqoVB",
+  "logical_cpu_affinity_count": 64,
+  "hardware_cycles": "ENODEV",
+  "generic_hardware_cache_references": "ENODEV",
+  "generic_hardware_cache_misses": "ENODEV",
+  "cgroup_memory_pressure_path_exists": false,
+  "proc_memory_pressure_path_exists": false
+}

@@ -11,3 +11,8 @@ exports/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+
+# Local presentation build files
+.deck-build/
+.chart-data-*/
+output/**/*interim*
