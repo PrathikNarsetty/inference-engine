@@ -1,0 +1,71 @@
+{
+  "model": "GPT-2 Small",
+  "parameters": 124439808,
+  "checkpoint_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+  "cpu": "Apple M6",
+  "threads": 1,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "flags": [
+    "-std=c++17",
+    "-O2"
+  ],
+  "source_commits": {
+    "strided": "be379e2",
+    "contiguous": "3da2cc7"
+  },
+  "prompt_tokens": 5,
+  "generated_tokens": 20,
+  "kv_cache": false,
+  "repeats": 3,
+  "first_step_max_abs_logit_error": 0.0,
+  "matching_sequence_ids": [
+    464,
+    3139,
+    286,
+    4881,
+    318,
+    262,
+    3139,
+    286,
+    262,
+    4141,
+    2066,
+    11,
+    290,
+    262,
+    3139,
+    286,
+    262,
+    4141,
+    2066,
+    318,
+    262,
+    3139,
+    286,
+    262,
+    4141
+  ],
+  "linear_calls_per_request": 960,
+  "example_weight_stride_bytes": {
+    "strided": 12288,
+    "contiguous": 4
+  },
+  "example_weight_stride_shape": [
+    768,
+    3072
+  ],
+  "results": {
+    "strided": {
+      "median_total_s": 23.372689792,
+      "median_linear_s": 22.982270821,
+      "median_other_s": 0.382537876
+    },
+    "contiguous": {
+      "median_total_s": 2.459994667,
+      "median_linear_s": 2.080703354,
+      "median_other_s": 0.379291313
+    }
+  },
+  "total_speedup": 9.501114008715856,
+  "linear_speedup": 11.045433639936354
+}

@@ -14,6 +14,11 @@ three warm timing runs per configuration. It includes CPU thread pools of
 - [Plots](large_results/figures), [GPU counters](large_results/ncu-metrics.csv), and [response scores](large_results/responses.csv)
 - [Modal reproduction commands](large_study/REPRODUCE.md)
 
+The earlier GPT-2 Small CPU traversal optimization has a separate
+[matched timing dataset](large_results/linear-traversal.csv),
+[summary](large_results/linear-traversal.json), and
+[reproduction instructions](study/linear_traversal/README.md).
+
 The GPT-2 Large runner is in `large_modal.py` and `large_study/`.
 The `study_results/` directory contains the earlier GPT-2 study.
 

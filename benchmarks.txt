@@ -197,3 +197,15 @@ GELU, cache maintenance, token selection and allocation. Some of it also has
 independent outputs. The 12-worker speedup corresponds to an effective Amdahl
 parallel fraction of 62.0%: (1 - T12/T1)/(1 - 1/12). This fit includes all
 scaling losses. No bandwidth or scheduler performance counters were collected.
+
+Experiment 6: Matched rerun of linear loop reordering
+-----------------------------------------------------
+GPT-2 Small on an Apple M6, one thread, Apple Clang 21.0.0, -O2.
+Five prompt tokens, 20 greedy generated tokens, full-prefix recomputation.
+Each historical implementation ran one untimed prompt forward and then
+three interleaved generation trials. Weight loading was excluded.
+
+Strided -> contiguous median total: 23.37 s -> 2.46 s (9.50x).
+Median time inside linear projections: 22.98 s -> 2.08 s (11.05x).
+All six output sequences matched. First-step max absolute logit error: 0.
+See large_results/linear-traversal.csv and study/linear_traversal/README.md.

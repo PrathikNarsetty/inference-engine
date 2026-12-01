@@ -112,6 +112,13 @@ def build(provisional=False):
                  ("Process one prompt token at a time","Process the prompt together","Keep past keys and values for decode",
                   "Limit attention and the cache to 32 tokens","Fuse the attention operations"))],[118,100,300])
     r.para("The 32-token window reduced memory use but damaged output on the longer prompts. The dense batch + cache path is the practical comparison when output quality matters.")
+    traversal_file = Path("large_results/linear-traversal.json")
+    if traversal_file.exists():
+        traversal = read("linear-traversal")
+        strided = traversal["results"]["strided"]["median_total_s"]
+        contiguous = traversal["results"]["contiguous"]["median_total_s"]
+        r.sub("Original C++ traversal optimization")
+        r.para(f"A separate GPT-2 Small rerun on Apple M6 reduced median generation time from {strided:.2f} to {contiguous:.2f} s ({traversal['total_speedup']:.2f}×). Each loop ran three trials and returned identical token IDs. See the raw bundle for the original C++ comparison.",10)
     r.sub("What each point measures")
     r.para("16, 64 and 256 prompt tokens from one passage. Three warm greedy runs per point. CPU uses FP32 and one request with an intra-op thread pool. A10 uses FP16. Total time includes prefill, the first predicted token, and seven further decode steps. The timer excludes tokenization, weight loading and host-device copies.")
     r.para("Solid lines in the toggle charts enable the optimization. Dashed lines are the matched control. The raw bundle includes every timing and counter.",10)

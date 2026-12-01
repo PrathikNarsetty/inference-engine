@@ -13,6 +13,7 @@ def package():
         "study/plan.py", "cuda/smoke.cu",
     )]
     files += sorted(Path("large_study").glob("*.py"))
+    files += sorted(p for p in Path("study/linear_traversal").glob("*") if p.is_file())
     files += [Path("large_study/report-requirements.txt"), pdf]
     files += sorted(OUT.glob("*.json")) + sorted(OUT.glob("*.csv"))
     files += sorted((OUT / "figures").glob("*.png"))

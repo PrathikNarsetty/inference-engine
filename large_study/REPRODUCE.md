@@ -23,6 +23,14 @@ The Modal commands allocate fresh workers and can use billed compute. To reprodu
 
 The Modal image uses CUDA 12.4 on Ubuntu 22.04 and prebuilt PyTorch 2.6.0. Its checkpoint fetch in `large_study/fetch.py` verifies the pinned GPT-2 Large weights with SHA-256. It also prepares the legacy checkpoint export through the shared image definition. Timed inference loads GPT-2 Large only. The three prompt prefixes and next-eight-token targets use the original passage in `study/plan.py`.
 
+## Original C++ traversal experiment
+
+The GPT-2 Small traversal comparison uses a separate six-trial dataset:
+`linear-traversal.csv` and `linear-traversal.json`. It is not part of the
+648 GPT-2 Large timing trials. Reproduce it from a Git clone with the
+historical commits and the Small checkpoint exports. See
+`study/linear_traversal/README.md`.
+
 ## Files
 
 - Backend and length JSON files contain prompt IDs, output IDs, numerical checks, section timings, work counts, response scores, and samples.
